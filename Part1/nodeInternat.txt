@@ -1,0 +1,29 @@
+//Queestion-1
+1- Event-Loop is a way to allow nodejs to perform non-blocking asynchronus operations
+it checks for completed asynchronus operations and execute their corresponding callbacks when the callstack is empty.
+
+//Question-2
+2- Libuv is a c library written for nodejs to abstract non-blocking i/o operations,
+it includes a thread pool to distrbute CPU loads and it provides the event loop and manages operations 
+like fs operation, networking and timers. this allows nodejs to handle many operationswithout blocking the main thread.
+
+//Question-3
+3-when nodejs starts an async operation such as reading a file, it sent it to libuv,
+Libuv handle the operation mand after finishing it send it to event queue. the event loop
+then executes callback when the callstack is avaialable.
+
+//Question-4
+4-callstack: keeps track of functions being executed
+Event Queue: Holds callbacks waiting to be executed after async operation completed.
+event loop: checks whether the callstack is empty and move eligible callback from the queue to the empty callstack.
+
+//Question-5
+5- thread pool is a group of worker threads managed by libuv it is used for certain operations that would block the main thread
+we can change it using the UV_THREADPOOL_SIZE environment variable.
+
+//Question-6
+6- blocking code waits for a task to complete before moving forward while non-blocking code allows other operations to proceed without waiting.
+non-blocking in nodejs means your program can keep doing other things while a task is running in the background. it doesn't have to stop and wait for that task to finish before moving on.
+blockingin in nodejs let your code runs a task it stops and wait for that task to completetly finish before moving on to the next thing no other code can run until that operation is done.
+
+
